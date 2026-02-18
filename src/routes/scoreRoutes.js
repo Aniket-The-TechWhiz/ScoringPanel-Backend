@@ -15,7 +15,8 @@ const {
 	listRoundTwoTeamsScores,
 	createRoundTwoScore,
 	createRoundTwoScoresBulk,
-	listMyRoundTwoScores
+	listMyRoundTwoScores,
+	deleteAllScores
 } = require("../controllers/scoreController");
 
 const router = express.Router();
@@ -23,6 +24,7 @@ const router = express.Router();
 router.post("/", auth, role(["judge"]), scoreValidator, validate, createScore);
 router.post("/bulk", auth, role(["judge"]), scoreBulkValidator, validate, createScoresBulk);
 router.post("/bulk/admin", auth, role(["admin"]), scoreAdminBulkValidator, validate, createScoresBulkAllJudges);
+router.delete("/bulk/admin/all", auth, role(["admin"]), deleteAllScores);
 router.post("/round-two", auth, role(["judge"]), scoreValidator, validate, createRoundTwoScore);
 router.post("/round-two/bulk", auth, role(["judge"]), scoreBulkValidator, validate, createRoundTwoScoresBulk);
 router.get("/my", auth, role(["judge"]), listMyScores);

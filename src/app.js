@@ -11,6 +11,7 @@ const allocationRoutes = require("./routes/allocationRoutes");
 const scoreRoutes = require("./routes/scoreRoutes");
 const resultRoutes = require("./routes/resultRoutes");
 const roundTwoRoutes = require("./routes/roundTwoRoutes");
+const selectiveAllocationRoutes = require("./routes/selectiveAllocationRoutes");
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use("/api/allocations", allocationRoutes);
 app.use("/api/scores", scoreRoutes);
 app.use("/api/results", resultRoutes);
 app.use("/api/round-two", roundTwoRoutes);
+app.use("/api/selective-allocations", selectiveAllocationRoutes);
 
 app.use((req, res) => res.status(404).json({ message: "Not Found" }));
 

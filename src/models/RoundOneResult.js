@@ -10,7 +10,10 @@ const roundOneResultSchema = new mongoose.Schema(
     totalScore: { type: Number, required: true },
     innovationCreativityScore: { type: Number, required: true },
     marketImpactPotentialScore: { type: Number, required: true },
-    rank: { type: Number, required: true, min: 1 }
+    rank: { type: Number, required: true, min: 1 },
+    isSlot1: { type: Boolean, default: false },
+    judgeCount: { type: Number, default: 1 },
+    scoreCount: { type: Number, default: 0 }
   },
   { timestamps: true }
 );

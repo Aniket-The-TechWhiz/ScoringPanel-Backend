@@ -634,6 +634,31 @@ const listMyRoundTwoScores = async (req, res) => {
   return res.json(response);
 };
 
+const deleteAllScores = async (req, res) => {
+  try {
+    let totalDeleted = 0;
+
+    // Delete all scores from all domains
+    for (const domain of DOMAINS) {
+      const Score = getScoreModel(domain.key);
+      const result = await Score.deleteMany({});
+      totalDeleted += result.deletedCount;
+    }
+
+    // Delete all Round 2 scores
+    const RoundTwoScore = getScoreModel("round_two");
+    const roundTwoResult = await RoundTwoScore.deleteMany({});
+    totalDeleted += roundTwoResult.deletedCount;
+
+    return res.json({
+      message: "All scores deleted successfully",
+      deletedCount: totalDeleted
+    });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   createScore,
   createScoresBulk,
@@ -646,5 +671,6 @@ module.exports = {
   createRoundTwoScore,
   createRoundTwoScoresBulk,
   listMyRoundTwoScores,
-  createScoresBulkAllJudges
+  createScoresBulkAllJudges,
+  deleteAllScores
 };
