@@ -1,7 +1,7 @@
 const express = require("express");
 const auth = require("../middleware/auth");
 const role = require("../middleware/role");
-const { calculateRoundOneResults, listRoundOneResults, getRoundOneStatus } = require("../controllers/resultController");
+const { calculateRoundOneResults, listRoundOneResults, getRoundOneStatus, exportRoundOneExcel } = require("../controllers/resultController");
 
 const router = express.Router();
 

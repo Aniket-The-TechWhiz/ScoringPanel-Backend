@@ -230,5 +230,6 @@ const exportRoundOneExcel = async (req, res) => {
 module.exports = {
   calculateRoundOneResults,
   listRoundOneResults,
-  getRoundOneStatus
+  getRoundOneStatus,
+  exportRoundOneExcel
 };
